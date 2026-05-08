@@ -1,5 +1,5 @@
-import 'package:contacst_note/Contacst.dart';
-import 'package:contacst_note/Contacts_Items.dart';
+import 'package:contacst_note/contacts.dart';
+import 'package:contacst_note/contacts_Items.dart';
 import 'package:flutter/material.dart';
 
 class Home_Screen extends StatefulWidget {
@@ -97,7 +97,7 @@ class _Home_ScreenState extends State<Home_Screen> {
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return "Please Enter Phone_Number";
-                    } else if (value.length != 11) {
+                    } else if (value.length < 11 || value.length > 11) {
                       return "Enter A Valid Number";
                     }
                     return null;
@@ -188,7 +188,7 @@ class _Home_ScreenState extends State<Home_Screen> {
                 ),
                 Expanded(
                     child: ListView.separated(
-                  padding: EdgeInsets.all(5),
+                      padding: EdgeInsets.all(5),
                   itemCount: contacstlist.length,
                   itemBuilder: (context, index) {
                     return GestureDetector(

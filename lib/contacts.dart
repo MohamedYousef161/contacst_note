@@ -1,4 +1,4 @@
-class Contacst{
+class Contacst{ // data class
   String Name;
   String num;
   bool isVisible;
