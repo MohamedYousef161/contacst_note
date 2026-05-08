@@ -21,7 +21,7 @@ class Contacts_Items extends StatelessWidget{
               style: TextStyle(
                 color: Colors.black,
                 fontWeight: FontWeight.bold,
-                fontSize: 16,
+                fontSize: 18,
               ),),
             SizedBox(
               height: 15,
@@ -30,7 +30,7 @@ class Contacts_Items extends StatelessWidget{
               style: TextStyle(
                 color: Colors.black,
                 fontWeight: FontWeight.bold,
-                fontSize: 16,
+                fontSize: 18,
               ),),
           ],
         ),

@@ -18,12 +18,18 @@ class _Home_ScreenState extends State<Home_Screen> {
 
   bool isdelPressed = false;
 
+  bool isSearching = false;
+  String Search = "";
+
   TextEditingController nameController = new TextEditingController();
 
   TextEditingController phoneController = new TextEditingController();
 
   @override
   Widget build(BuildContext context) {
+    final filteredList = contacstlist
+        .where((c) => c.Name.toLowerCase().contains(Search))
+        .toList();
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
@@ -31,7 +37,21 @@ class _Home_ScreenState extends State<Home_Screen> {
         appBar: AppBar(
           centerTitle: true,
           backgroundColor: Colors.black,
-          title: Text(
+          title:isSearching
+            ? TextFormField(
+            autofocus: true,
+            style: TextStyle(color: Colors.white),
+            decoration: InputDecoration(
+              hintText: "Search",
+              hintStyle: TextStyle(color: Colors.white54)
+            ),
+            onChanged: (value){
+              setState(() {
+                Search = value.toLowerCase();
+              });
+            },
+          )
+              : Text(
             "My_Contacst ",
             style: TextStyle(
               color: Colors.white,
@@ -39,6 +59,20 @@ class _Home_ScreenState extends State<Home_Screen> {
               fontWeight: FontWeight.bold,
             ),
           ),
+          actions: [
+            IconButton(
+              icon: Icon(
+                isSearching ? Icons.close : Icons.search,
+                color: Colors.white,
+              ),
+              onPressed: () {
+                setState(() {
+                  isSearching = !isSearching;
+                  Search = "";
+                });
+              },
+            ),
+          ],
         ),
         body: Form(
           key: _Key1,
@@ -147,6 +181,9 @@ class _Home_ScreenState extends State<Home_Screen> {
                         ),
                       ),
                     ),
+                    SizedBox(
+                      width: 2.5,
+                    ),
                     Expanded(
                       child: AnimatedScale(
                         scale: isdelPressed ? 0.95 : 1,
@@ -189,7 +226,7 @@ class _Home_ScreenState extends State<Home_Screen> {
                 Expanded(
                     child: ListView.separated(
                       padding: EdgeInsets.all(5),
-                  itemCount: contacstlist.length,
+                  itemCount: filteredList.length,
                   itemBuilder: (context, index) {
                     return GestureDetector(
                       onTap: () {
@@ -218,7 +255,7 @@ class _Home_ScreenState extends State<Home_Screen> {
                                   blurRadius: 5,
                                   offset: Offset(0, 3))
                             ]),
-                        child: Contacts_Items(contacstlist[index]),
+                        child: Contacts_Items(filteredList[index]),
                       ),
                     );
                   },
